@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pagpremiumedit.css">
+  <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+
+  <title>Área VIP - Personalizar</title>
+  
+  <style>
+    .foto-edit-item { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; background: rgba(255, 255, 255, 0.4); padding: 10px; border-radius: 12px; }
+    .foto-edit-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 2px solid white; }
+    .foto-edit-item input { flex: 1; margin: 0; }
+  </style>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const chaveSecreta = urlParams.get('vip');
+
+    if (chaveSecreta === 'liberado') {
+        sessionStorage.setItem('acesso_vip_confirmado', 'true');
+        // Esconde o ?vip=liberado da URL para não copiarem
+        window.history.replaceState({}, document.title, "gerador-vip-7s2a9k.html");
+    }
+
+    if (sessionStorage.getItem('acesso_vip_confirmado') == 'true') {
+        alert("Acesso Restrito. Realize o pagamento na página inicial para acessar.");
+        window.location.href = "index.html"; 
+    }
+  </script>
+</head>
+<body>
+
+  <div class="fundo-premium"></div>
+
+  <header>
+    <div class="cabecalho-premium reveal ativo">
+      <p style="margin: 0;">✨ Área Premium</p>
+      <p style="font-family: 'Montserrat'; font-size: 12px; margin-top: 5px; color: #5a3a3a;">
+        Prepare os detalhes da sua surpresa. O resultado será mágico.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="inputs-container reveal ativo">
+        
+        <div class="bloco-edicao">
+          <p class="titulo-sessao">💌 Mensagem Personalizada</p>
+          <p class="desc-sessao">Escreva aquele texto de tirar o fôlego.</p>
+          <textarea id="msgPrincipal" placeholder="Ex: Meu amor..."></textarea>
+        </div>
+
+        <div class="bloco-edicao">
+          <p class="titulo-sessao">📊 O Resumo da Nossa História</p>
+          <p class="desc-sessao">Escolha apenas 1 emoji e 1 palavra que definam a vossa relação.</p>
+          <div class="emoji-grupo"><input type="text" id="emoji1" class="input-emoji"><input type="text" id="textoEmoji1" class="input-linha input-texto" placeholder="Palavra 1"></div>
+          <div class="emoji-grupo"><input type="text" id="emoji2" class="input-emoji"><input type="text" id="textoEmoji2" class="input-linha input-texto" placeholder="Palavra 2"></div>
+          <div class="emoji-grupo"><input type="text" id="emoji3" class="input-emoji"><input type="text" id="textoEmoji3" class="input-linha input-texto" placeholder="Palavra 3"></div>
+          <div class="emoji-grupo"><input type="text" id="emoji4" class="input-emoji"><input type="text" id="textoEmoji4" class="input-linha input-texto" placeholder="Palavra 4"></div>
+        </div>
+
+        <div class="bloco-edicao" id="blocoFotos">
+          <p class="titulo-sessao">📸 Legendas das Fotos</p>
+          <p class="desc-sessao">Personalize o que estará escrito abaixo de cada Polaroid. (Máx. 28 letras).</p>
+          <div id="listaFotosEdicao"></div>
+        </div>
+
+        <div class="bloco-edicao" style="border-bottom: none;">
+          <p class="titulo-sessao">✨ Minhas Promessas</p>
+          <p class="desc-sessao">Escreva 4 promessas que são a cara da vossa relação.</p>
+          <input type="text" id="promessa1" class="input-linha" placeholder="Promessa 1">
+          <input type="text" id="promessa2" class="input-linha" placeholder="Promessa 2">
+          <input type="text" id="promessa3" class="input-linha" placeholder="Promessa 3">
+          <input type="text" id="promessa4" class="input-linha" placeholder="Promessa 4">
+        </div>
+
+        <div style="margin-top: 20px;">
+          <button type="button" id="btnSalvarPremium" class="btn-master-premium">🪄 Concluir e Ver a Mágica</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+<script>
+const cartaSalva = localStorage.getItem('cartaGerada') || "Meu amor, desde o momento em que nossos caminhos se cruzaram, a minha vida ganhou uma cor especial. Obrigado por ser meu porto seguro.";
+const promessasSalvas = JSON.parse(localStorage.getItem('promessasGeradas')) || ["", "", "", ""];
+const statusSalvos = JSON.parse(localStorage.getItem('statusGerados')) || [
+  {emoji: "♾️", texto: "Amor"}, {emoji: "😂", texto: "Risadas"}, {emoji: "🍕", texto: "Fome"}, {emoji: "🎬", texto: "Séries"}
+];
+
+let fotosPremium = JSON.parse(localStorage.getItem('fotos_premium')) || [];
+
+document.getElementById('msgPrincipal').value = cartaSalva.replace(/"/g, '');
+document.getElementById('emoji1').value = statusSalvos[0]?.emoji || "";
+document.getElementById('textoEmoji1').value = statusSalvos[0]?.texto || "";
+document.getElementById('emoji2').value = statusSalvos[1]?.emoji || "";
+document.getElementById('textoEmoji2').value = statusSalvos[1]?.texto || "";
+document.getElementById('emoji3').value = statusSalvos[2]?.emoji || "";
+document.getElementById('textoEmoji3').value = statusSalvos[2]?.texto || "";
+document.getElementById('emoji4').value = statusSalvos[3]?.emoji || "";
+document.getElementById('textoEmoji4').value = statusSalvos[3]?.texto || "";
+
+document.getElementById('promessa1').value = promessasSalvas[0] || "";
+document.getElementById('promessa2').value = promessasSalvas[1] || "";
+document.getElementById('promessa3').value = promessasSalvas[2] || "";
+document.getElementById('promessa4').value = promessasSalvas[3] || "";
+
+const listaFotosEdicao = document.getElementById('listaFotosEdicao');
+const blocoFotos = document.getElementById('blocoFotos');
+
+if (fotosPremium.length > 0) {
+    fotosPremium.forEach((fotoObj, index) => {
+        const div = document.createElement('div');
+        div.className = 'foto-edit-item';
+        div.innerHTML = `
+            <img src="${fotoObj.src}" alt="Miniatura">
+            <input type="text" id="legendaFoto${index}" class="input-linha" value="${fotoObj.data}" placeholder="Ex: Nossa primeira viagem..." maxlength="28">
+        `;
+        listaFotosEdicao.appendChild(div);
+    });
+} else {
+    blocoFotos.style.display = 'none';
+}
+
+document.querySelectorAll('.input-emoji').forEach(input => {
+  input.addEventListener('input', function() {
+    const caracteres = Array.from(this.value);
+    if (caracteres.length > 1) { this.value = caracteres[0]; }
+  });
+});
+
+document.getElementById('btnSalvarPremium').addEventListener('click', function() {
+  const msg = document.getElementById('msgPrincipal').value;
+  
+  const statusPersonalizados = [
+    { emoji: document.getElementById('emoji1').value, texto: document.getElementById('textoEmoji1').value },
+    { emoji: document.getElementById('emoji2').value, texto: document.getElementById('textoEmoji2').value },
+    { emoji: document.getElementById('emoji3').value, texto: document.getElementById('textoEmoji3').value },
+    { emoji: document.getElementById('emoji4').value, texto: document.getElementById('textoEmoji4').value }
+  ];
+
+  const p1 = document.getElementById('promessa1').value;
+  const p2 = document.getElementById('promessa2').value;
+  const p3 = document.getElementById('promessa3').value;
+  const p4 = document.getElementById('promessa4').value;
+
+  if(!msg || !p1) {
+    alert("Por favor, preencha pelo menos a mensagem e uma promessa para a surpresa ficar perfeita! ✨");
+    return;
+  }
+
+  if (fotosPremium.length > 0) {
+      fotosPremium.forEach((fotoObj, index) => {
+          const novaLegenda = document.getElementById(`legendaFoto${index}`).value;
+          fotoObj.data = novaLegenda.trim() !== "" ? novaLegenda : "Escreva algo"; 
+      });
+      localStorage.setItem('fotos_premium', JSON.stringify(fotosPremium));
+  }
+
+  this.innerText = "✨ Preparando a Surpresa...";
+  this.style.opacity = "0.7";
+  this.style.pointerEvents = "none";
+
+  localStorage.setItem('premiumMsg', msg);
+  localStorage.setItem('premiumStatus', JSON.stringify(statusPersonalizados));
+  localStorage.setItem('premiumPromessas', JSON.stringify([p1, p2, p3, p4]));
+
+  setTimeout(() => {
+    window.location.href = 'pagpremium.html'; 
+  }, 1000);
+});
+</script>
+</body>
+</html>

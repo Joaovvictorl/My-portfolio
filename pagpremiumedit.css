@@ -1,0 +1,194 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #ffe4e1;
+    overflow-x: hidden;
+}
+
+.fundo-premium {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffe4e1 0%, #ffd1dc 100%);
+    z-index: -2;
+}
+
+.fundo-premium::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: -1;
+}
+
+header {
+    width: 100%;
+    padding: 30px 15px 15px 15px;
+    text-align: center;
+}
+
+.cabecalho-premium {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #b84d6d;
+}
+
+main {
+    width: 100%;
+    padding-bottom: 50px;
+}
+
+.inputs-container {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.bloco-edicao {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(184, 77, 109, 0.1);
+}
+
+.titulo-sessao {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #b84d6d;
+    margin-bottom: 5px;
+}
+
+.desc-sessao {
+    font-size: 13px;
+    color: #7a2d2d;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+textarea, .input-linha {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #ffb6c1;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #5a3a3a;
+    outline: none;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+textarea:focus, .input-linha:focus {
+    border-color: #b84d6d;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(184, 77, 109, 0.2);
+}
+
+textarea::placeholder, .input-linha::placeholder {
+    color: #b39b9b;
+}
+
+.emoji-grupo {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.input-emoji {
+    width: 50px;
+    text-align: center;
+    font-size: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #ffb6c1;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-emoji:focus {
+    border-color: #b84d6d;
+    background: #ffffff;
+}
+
+.input-texto {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.foto-edit-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.foto-edit-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.foto-edit-item input {
+    flex: 1;
+    margin: 0;
+}
+
+.btn-master-premium {
+    width: 100%;
+    background: linear-gradient(135deg, #b84d6d 0%, #d46b8b 100%);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    padding: 16px 20px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(184, 77, 109, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-master-premium:active {
+    transform: scale(0.96);
+    box-shadow: 0 5px 10px rgba(184, 77, 109, 0.2);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.ativo {
+    opacity: 1;
+    transform: translateY(0);
+}

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="index.css">
+  <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+
+  <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+
+  <title>Crie sua História - LoveSince</title>
+</head>
+<body>
+
+  <div class="top-banner">
+    <p>💖 Crie sua página hoje! Surpreenda seu amor.</p>
+  </div>
+
+  <div class="fundo-glass"></div>
+
+  <header>
+    <div class="cabecalho reveal">
+      <p style="margin: 0;">Veja a história do seu amor</p>
+    </div>
+  </header>
+
+  <main>
+    <section> 
+      <div class="conteudo" style="max-width: 100%; padding: 15px 0;">
+        
+        <div class="text reveal" style="padding: 0 15px; max-width: 420px; margin: auto;">
+          <p>Surpreenda quem você ama de um jeito único</p>
+        </div>
+        <div class="text-subtitulo reveal" style="padding: 0 15px; max-width: 420px; margin: auto;">
+          <p>Escreva o capítulo mais bonito da história de vocês com um presente digital inesquecível, feito em poucos segundos.</p>
+        </div>
+        
+        <div class="marquee-wrapper reveal">
+          <div class="marquee-track scroll-left" id="track-1"></div>
+          <div class="marquee-track scroll-right" id="track-2"></div>
+          <div class="marquee-track scroll-left" id="track-3"></div>
+        </div>
+
+        <div class="text reveal" style="margin-top: 40px; padding: 0 15px; max-width: 420px; margin: auto;">
+          <p style="font-family: 'Montserrat', sans-serif; font-size: 24px; color: #5a3a3a; font-weight: 700;">
+            <span style="font-size: 34px; color: #b84d6d;">+7.500 casais</span><br> já criaram os deles
+          </p>
+        </div>
+
+        <div class="conteudo" style="padding: 0 15px; max-width: 420px; margin: auto;">
+          <div class="card-exemplo reveal">
+            <p class="nomes-exemplo">Leonardo <span style="color: #ff9a9e;">❤️</span> Ana</p>
+            <p class="tempo-exemplo">Juntos há 1 ano, 3 semanas, 4 dias, 12 hrs e 12 segundos</p>
+          </div>
+
+          <div class="text reveal" style="margin-top: 50px;">
+            <p style="font-size: 32px;">Como funciona?</p>
+          </div>
+          <div class="passos-grid reveal">
+            <div class="passo-item">
+              <span class="passo-icone">✍️</span>
+              <p class="passo-titulo">1. Seus Dados</p>
+              <p class="passo-texto">Coloque os nomes e a data em que tudo começou.</p>
+            </div>
+            <div class="passo-item">
+              <span class="passo-icone">📸</span>
+              <p class="passo-titulo">2. Suas Fotos</p>
+              <p class="passo-texto">Escolha os melhores momentos de vocês juntos.</p>
+            </div>
+            <div class="passo-item">
+              <span class="passo-icone">✨</span>
+              <p class="passo-titulo">3. A Mágica</p>
+              <p class="passo-texto">Nós criamos uma página linda e emocionante na hora!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section> 
+      <div class="inputs reveal" style="max-width: 420px; margin: auto; padding: 0 15px;">
+        
+        <div class="text-subtitulo" style="margin-top: 20px; margin-bottom: 20px; font-weight: 700; color: #b84d6d; font-size: 16px;">
+          Preencha para gerar sua página:
+        </div>
+
+        <div class="input-group">
+          <label for="nome1" class="label-input">Seu nome</label>
+          <input id="nome1" type="text" placeholder="Ex: Lucas">
+        </div>
+
+        <div class="input-group">
+          <label for="nome2" class="label-input">Nome dela(e)</label>
+          <input id="nome2" type="text" placeholder="Ex: Mariana">
+        </div>
+
+        <div class="input-group">
+          <label for="dataRel" class="label-input">Quando começaram a namorar?</label>
+          <input id="dataRel" type="date">
+        </div>
+
+        <div class="upload-group reveal">
+          <label for="foto" class="btn-foto">📸 Selecionar Nossas Fotos</label>
+          <input type="file" id="foto" accept="image/jpeg, image/png, image/webp" multiple hidden>
+          <p id="feedback-fotos" class="feedback-fotos">Nenhuma foto selecionada</p>
+        </div>
+
+        <div class="planos-container reveal">
+          
+          <div class="plano-card basico">
+            <p class="plano-titulo">Versão Básica</p>
+            <p class="plano-preco">Grátis</p>
+            <ul class="plano-lista">
+              <li>✔️ Contador Exato</li>
+              <li>✔️ Galeria Simples</li>
+              <li>✔️ Textos Aleatórios</li>
+            </ul>
+            <button type="button" id="btnGerarFree" class="btn-plano basico-btn">Criar Versão Básica</button>
+          </div>
+
+          <div class="plano-card premium">
+            <div class="tag-recomendado">🌟 Mais Escolhida</div>
+            <p class="plano-titulo" style="color: #d4af37;">Experiência Mágica</p>
+            <p class="plano-preco">R$ 4,90 <span style="font-size: 12px; font-weight: normal; color: #5a3a3a;">(Pagamento Único)</span></p>
+            <ul class="plano-lista premium-lista">
+              <li>✨ <b>Nomes aparecendo suavemente</b></li>
+              <li>📸 <b>Fotos estilo Polaroid</b>: momentos que viraram memórias sem perceber</li>
+              <li>🎞️ <b>Slide Show</b> cinematográfico</li>
+              <li>💌 Mensagem, Resumo da História e Promessas <b>100% Personalizadas</b></li>
+              <li><b>🌱 Seção especial: </b><i>"Vocês mudaram e evoluíram como pessoas juntos"</i></li>
+            </ul>
+            <button type="button" id="btnGerarPremium" class="btn-plano premium-btn">✨ Criar Página Completa</button>
+          </div>
+
+        </div>
+
+        <div class="selo-privacidade reveal" style="margin-top: 30px;">
+          <p>🔒 <b>100% Seguro:</b> Suas fotos não vão para a internet. Elas ficam salvas apenas no seu próprio celular.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="conteudo reveal" style="margin-top: 20px; max-width: 420px; margin: auto; padding: 0 15px;">
+        <p style="font-family: 'Great Vibes', cursive; font-size: 32px; color: #b84d6d; margin-bottom: 20px;">Dúvidas Frequentes</p>
+        
+        <div class="faq-box">
+          <p class="faq-pergunta">💰 É seguro pagar a versão Premium?</p>
+          <p class="faq-resposta">Totalmente! Usamos processadores de pagamento seguros. O valor é único, sem mensalidades.</p>
+          
+          <p class="faq-pergunta">📱 Como eu mando pra ela(e)?</p>
+          <p class="faq-resposta">No final da sua página, haverá um botão para você gerar um print lindo e postar no WhatsApp ou Instagram!</p>
+
+          <p class="faq-pergunta">👀 Outras pessoas podem ver minha página?</p>
+          <p class="faq-resposta">Não. A página é gerada apenas no seu navegador. Privacidade total para o casal.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="final" style="max-width: 420px; margin: 50px auto 0 auto;">
+      <div class="imglogo">
+        <img style="width: 20px; height: 20px;" src="logo.png" alt="Logo">
+      </div>
+      <div>
+        <p style="font-family: 'Montserrat', sans-serif; font-size: 12px;"><b>By LoveSince</b></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+// --- ANIMAÇÃO DE SCROLL E CARROSSEL ---
+const elements = document.querySelectorAll('.reveal');
+let lastScroll = 0;
+function animarScroll() {
+  const alturaTela = window.innerHeight;
+  const scrollAtual = window.scrollY;
+  elements.forEach(el => {
+    const topo = el.getBoundingClientRect().top;
+    if (topo < alturaTela - 50 && topo > -el.offsetHeight) {
+      if (scrollAtual > lastScroll) { el.style.transform = 'translateY(30px)'; } 
+      else { el.style.transform = 'translateY(-30px)'; }
+      void el.offsetWidth; el.classList.add('ativo');
+    } else { el.classList.remove('ativo'); }
+  });
+  lastScroll = scrollAtual;
+}
+window.addEventListener('scroll', animarScroll);
+window.addEventListener('load', animarScroll);
+
+const depoimentosFixos = [
+  { foto: "1.jpg", texto: "Mds eu fiz e ele chorou horrores!! Melhor presente do mundooo ❤️" },
+  { foto: "2.jpg", texto: "Gente, juro, ficou muito perfeito. A gente fez 2 anos hj e ela amou demais." },
+  { foto: "3.jpg", texto: "Tô apaixonada pela nossa página! Muito fácil de fazer e o resultado é surreal." },
+  { foto: "4.jpg", texto: "Eu não botava fé mas ficou incrível kkkk ele postou até no insta." },
+  { foto: "5.jpg", texto: "Fiz de madrugada pra mandar de bom dia e ele ficou todo bobo 🥰" },
+  { foto: "6.jpg", texto: "Perfeito demais! Ela disse que foi a surpresa mais linda que já fiz." },
+  { foto: "7.jpg", texto: "Chorei fazendo e ele chorou vendo kkkkk amamos muito, obrigada!" },
+  { foto: "8.jpg", texto: "Ficou a nossa cara! O contador de dias é muito legal, a gente amou." },
+  { foto: "9.jpg", texto: "Melhor presente de 1 mês de namoro! Simples, lindo e direto no coração." },
+  { foto: "10.jpg", texto: "Mandei o link pra ela no meio do expediente, me ligou chorando de emoção 😭" },
+  { foto: "11.jpg", texto: "Cara, que ideia genial. Salva a vida de quem não sabe o que dar de presente." },
+  { foto: "12.jpg", texto: "Fiz agora pouco e tô chocada com a qualidade. Muito lindo mesmo." },
+  { foto: "13.jpg", texto: "O site é perfeito! Coloquei nossas fotos mais zoadas e até assim ficou fofo 😂" },
+  { foto: "14.jpg", texto: "Ela amou tanto que botou o link na bio do Instagram dela kkkk ❤️" },
+  { foto: "15.jpg", texto: "Chorei igual criança lendo as promessas. Site maravilhoso, parabéns!" },
+  { foto: "16.jpg", texto: "Muito rápido de montar! Em 2 minutos eu fiz uma surpresa inesquecível." }
+];
+
+function embaralhar(array) {
+  let arrayCopia = [...array];
+  for (let i = arrayCopia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arrayCopia[i], arrayCopia[j]] = [arrayCopia[j], arrayCopia[i]];
+  }
+  return arrayCopia;
+}
+
+const avaliacoesSorteadas = embaralhar(depoimentosFixos);
+
+function construirLinhaInfinita(idTrack, itemsArray) {
+  const track = document.getElementById(idTrack);
+  let contentHTML = '<div class="marquee-content">';
+  itemsArray.forEach(dep => {
+    contentHTML += `
+      <div class="card-marquee">
+        <img src="${dep.foto}" alt="Foto" onerror="this.src='logo.png'">
+        <div>
+          <p class="estrelas">⭐⭐⭐⭐⭐</p>
+          <p class="texto-avaliacao">"${dep.texto}"</p>
+        </div>
+      </div>
+    `;
+  });
+  contentHTML += '</div>';
+  track.innerHTML = contentHTML + contentHTML;
+}
+
+construirLinhaInfinita('track-1', avaliacoesSorteadas.slice(0, 5)); 
+construirLinhaInfinita('track-2', avaliacoesSorteadas.slice(5, 11));
+construirLinhaInfinita('track-3', avaliacoesSorteadas.slice(11, 16));
+
+
+// --- FOTOS: SISTEMA SUPER RÁPIDO ---
+const fotosInput = document.getElementById('foto');
+const feedbackFotos = document.getElementById('feedback-fotos');
+let arquivosSelecionados = [];
+
+fotosInput.addEventListener('change', function() {
+  arquivosSelecionados = Array.from(this.files);
+  if(arquivosSelecionados.length > 0) {
+    feedbackFotos.innerText = `✅ ${arquivosSelecionados.length} foto(s) selecionada(s) com sucesso!`;
+    feedbackFotos.style.color = "#25D366"; 
+  } else {
+    feedbackFotos.innerText = "Nenhuma foto selecionada";
+    feedbackFotos.style.color = "#7a2d2d";
+  }
+});
+
+function lerDataExif(file) {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve("Momento Especial"), 1500);
+
+    EXIF.getData(file, function() {
+      clearTimeout(timer);
+      
+      const dataBruta = EXIF.getTag(this, "DateTimeOriginal") || 
+                        EXIF.getTag(this, "DateTime") || 
+                        EXIF.getTag(this, "DateTimeDigitized");
+
+      if (dataBruta) {
+        const partes = dataBruta.split(" ")[0].split(":");
+        if (partes.length === 3) {
+          resolve(`${partes[2]}/${partes[1]}/${partes[0]}`);
+          return;
+        }
+      }
+      resolve("Momento Especial");
+    });
+  });
+}
+
+function comprimirParaCanvas(file) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    
+    // Timeout cravado em 10 segundos por foto
+    const timeout = setTimeout(() => { 
+      URL.revokeObjectURL(objectUrl); 
+      resolve(null); 
+    }, 10000); 
+
+    img.onload = function() {
+      clearTimeout(timeout);
+      const canvas = document.createElement('canvas');
+      
+      const MAX_WIDTH = 1000; 
+      const MAX_HEIGHT = 1000;
+      let width = img.width; let height = img.height;
+      
+      if (width > height) { 
+        if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; } 
+      } else { 
+        if (height > MAX_HEIGHT) { width *= MAX_HEIGHT / height; height = MAX_HEIGHT; } 
+      }
+      
+      canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
+      
+      URL.revokeObjectURL(objectUrl);
+      
+      resolve(canvas.toDataURL('image/jpeg', 0.8));
+    };
+    
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(null);
+    };
+    
+    img.src = objectUrl;
+  });
+}
+
+async function processarImagem(file) {
+  if (file.type && !file.type.startsWith('image/')) {
+    return null;
+  }
+
+  const dataExtraida = await lerDataExif(file);
+  const base64 = await comprimirParaCanvas(file);
+
+  if (!base64) return null;
+
+  return {
+    src: base64,
+    data: dataExtraida
+  };
+}
+
+// LÓGICA DE CLIQUE BÁSICO
+document.getElementById('btnGerarFree').addEventListener('click', async function(e) {
+  await processarEIrPara('pagfree.html', this);
+});
+
+// LÓGICA DE CLIQUE PREMIUM KIWIFY
+document.getElementById('btnGerarPremium').addEventListener('click', async function(e) {
+  await processarEIrPara('https://lovesince.com.br/gerador-vip-7s2a9k.html', this);
+});
+
+async function processarEIrPara(urlDestino, botaoClicado) {
+  const n1 = document.getElementById('nome1').value;
+  const n2 = document.getElementById('nome2').value;
+  const data = document.getElementById('dataRel').value;
+
+  if(!n1 || !n2 || !data) {
+    alert("Por favor, preencha os nomes e a data para criar algo lindo! ❤️");
+    return;
+  }
+
+  const textoOriginal = botaoClicado.innerText;
+  
+  botaoClicado.innerText = "⏳ Processando fotos e preparando pagamento...";
+  botaoClicado.style.opacity = "0.7";
+  botaoClicado.style.pointerEvents = "none";
+
+  try {
+    let fotosProcessadas = [];
+    const fotosParaProcessar = arquivosSelecionados.slice(0, 8);
+
+    for (let file of fotosParaProcessar) {
+      let resultado = await processarImagem(file); 
+      if (resultado && resultado.src) {
+        fotosProcessadas.push(resultado);
+      }
+    }
+
+    localStorage.removeItem('fotos');
+    localStorage.removeItem('fotos_premium');
+
+    localStorage.setItem('nome1', n1);
+    localStorage.setItem('nome2', n2);
+    localStorage.setItem('dataRel', data);
+    
+    localStorage.setItem('fotos_premium', JSON.stringify(fotosProcessadas));
+
+    const fotosApenasImagens = fotosProcessadas.map(fotoObj => fotoObj.src);
+    localStorage.setItem('fotos', JSON.stringify(fotosApenasImagens));
+
+    window.location.href = urlDestino;
+  } catch (erro) {
+    console.error("Erro ao guardar fotos:", erro);
+    alert("⚠️ Ops! Ocorreu um pequeno erro de memória. Escolha menos fotos ou feche outras abas do navegador.");
+    
+    botaoClicado.innerText = textoOriginal;
+    botaoClicado.style.opacity = "1";
+    botaoClicado.style.pointerEvents = "auto";
+  }
+}
+</script>
+
+</body>
+</html>

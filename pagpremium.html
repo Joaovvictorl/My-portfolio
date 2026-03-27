@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="pagpremium.css">
+  <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    .polaroid-legenda {
+      font-family: 'Caveat', cursive !important;
+      font-size: 22px !important; 
+      font-weight: 500 !important;
+      color: #333333 !important; 
+      margin-top: 10px !important;
+      line-height: 1.1 !important;
+      text-align: center;
+      word-wrap: break-word !important; 
+      overflow-wrap: break-word !important; 
+      padding: 0 10px !important; 
+      box-sizing: border-box !important;
+      max-width: 100% !important;
+    }
+  </style>
+
+  <title>Nossa História VIP - LoveSince</title>
+</head>
+<body>
+
+  <div class="fundo-glass"></div>
+
+  <header>
+    <div class="cabecalho-vip reveal ativo">
+      <p id="nomes-casal" class="nomes-suaves">Carregando Amor...</p>
+      <p style="font-family: 'Montserrat'; font-size: 11px; letter-spacing: 3px; color: #d4af37; margin-top: -5px; text-transform: uppercase; font-weight: 700;">
+        A NOSSA HISTÓRIA DE AMOR
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section id="area-print" style="padding-bottom: 20px;"> 
+      <div class="conteudo">
+
+        <div class="reveal ativo" style="margin-top: 10px;">
+          <p class="subtitulo" style="color: #7a2d2d; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 10px;">Cada segundo com você importa...</p>
+          <div class="contador-vip">
+            <div class="tempo-box" id="box-anos"><span id="anos">0</span><p>Anos</p></div>
+            <div class="tempo-box" id="box-meses"><span id="meses">0</span><p>Meses</p></div>
+            <div class="tempo-box" id="box-dias"><span id="dias">0</span><p>Dias</p></div>
+            <div class="tempo-box" id="box-horas"><span id="horas">0</span><p>Horas</p></div>
+            <div class="tempo-box" id="box-minutos"><span id="minutos">0</span><p>Min</p></div>
+            <div class="tempo-box" id="box-segundos"><span id="segundos">0</span><p>Seg</p></div>
+          </div>
+        </div>
+
+        <div class="reveal ativo" style="margin-top: 35px;">
+          <div class="slideshow-container" id="slideshow"></div>
+        </div>
+        
+        <div class="reveal ativo" style="margin-top: 40px;">
+          <div class="card-vip">
+            <p class="titulo-vip">Para Você...</p>
+            <p id="texto-msg" class="texto-historia"></p>
+          </div>
+        </div>
+
+        <div class="reveal ativo" style="margin-top: 30px;">
+          <p class="subtitulo" style="color: #7a2d2d; margin-bottom: 10px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;">O resumo da nossa história:</p>
+          <div id="status-container-vip" class="status-grid"></div>
+        </div>
+
+        <div class="reveal ativo" style="margin-top: 30px;">
+          <div class="card-vip">
+            <p class="titulo-vip" style="font-size: 26px;">Minhas Promessas</p>
+            <ul class="lista-promessas" id="lista-promessas"></ul>
+          </div>
+        </div>
+
+        <div class="reveal ativo" style="margin-top: 40px;">
+          <p class="titulo-vip" style="font-size: 30px;">Momentos Inesquecíveis</p>
+          <div id="galeria-polaroid" class="polaroid-grid"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="conteudo">
+        <div class="reveal ativo" style="margin-top: 10px; margin-bottom: 50px;">
+          <button type="button" onclick="gerarECompartilharPrint(this)" class="btn-master-dourado">
+            📸 Salvar Lembrança VIP
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="molde-print" style="position: fixed; top: -9999px; left: -9999px; width: 1080px; height: 1920px; background: radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.4), transparent 40%), radial-gradient(circle at 80% 70%, rgba(255, 200, 150, 0.4), transparent 40%), linear-gradient(180deg, #fff0f5, #ffe4e1); display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding: 0; box-sizing: border-box; overflow: hidden; z-index: -100; font-family: 'Poppins', sans-serif;">
+      
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 182, 193, 0.2); backdrop-filter: blur(15px); z-index: 1;"></div>
+      
+      <div style="z-index: 5; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 45px 30px 0 30px; box-sizing: border-box;">
+          
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 30px;">
+              <div style="background: rgba(255, 255, 255, 0.5); border: 2px solid rgba(212, 175, 55, 0.4); border-radius: 40px; padding: 40px 50px; text-align: center; box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15); width: 85%; margin-top: 10px;">
+                  <h1 id="print-nomes-casal" style="font-family: 'Great Vibes', cursive; font-size: 140px; color: #b84d6d; margin: 0; line-height: 1;"></h1>
+                  <p style="font-family: 'Montserrat', sans-serif; font-size: 24px; letter-spacing: 10px; color: #d4af37; text-transform: uppercase; font-weight: 700; margin-top: 15px; margin-bottom: 0;">A NOSSA HISTÓRIA DE AMOR</p>
+              </div>
+
+              <div style="text-align: center; width: 100%;">
+                  <p style="font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700; color: #7a2d2d; margin-bottom: 20px;">Cada segundo com você importa...</p>
+                  <div id="print-area-contador" style="display: flex; justify-content: center; gap: 20px; background: rgba(255, 255, 255, 0.5); padding: 25px 20px; border-radius: 30px; border: 2px solid rgba(212, 175, 55, 0.4); box-shadow: 0 15px 30px rgba(212, 175, 55, 0.1); width: 95%; margin: 0 auto;">
+                  </div>
+              </div>
+
+              <div style="text-align: center; width: 100%;">
+                  <p style="font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 700; color: #7a2d2d; margin-bottom: 25px;">O resumo da nossa história:</p>
+                  <div id="print-area-emojis" style="display: flex; justify-content: center; gap: 25px; width: 100%;">
+                  </div>
+              </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 5px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+             <p style="font-family: 'Great Vibes', cursive; font-size: 75px; color: #820707df; margin-bottom: 30px;">Momentos Inesquecíveis</p>
+             <div id="print-area-polaroids" style="display: grid; grid-template-columns: repeat(3, 2fr); gap: 35px; width: 100%; padding: 0 20px; justify-items: center;">
+                 </div>
+          </div>
+
+          <div style="width: calc(100% + 60px); margin-left: -30px; background: rgba(255, 182, 193, 0.4); padding: 45px 20px; border-radius: 40px 40px 0 0; text-align: center; display: flex; flex-direction: column; align-items: center; margin-top: 20px;">
+              <div style="width: 77px; height: 77px; margin-top: -85px; margin-bottom: 12px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.6); box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                  <img src="logo.png" style="width: 50px; height: 50px;">
+              </div>
+              <p style="font-family: 'Montserrat', sans-serif; font-size: 26px; color: white; font-weight: bold; margin: 0;">SinceLove</p>
+          </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="final">
+      <div class="imglogo">
+        <img style="width: 20px; height: 20px;" src="logo.png" alt="Logo">
+      </div>
+      <div>
+        <p style="font-family: 'Montserrat', sans-serif; font-size: 12px; color: white;"><b>By LoveSince</b></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const nome1 = localStorage.getItem('nome1') || "Eu";
+  const nome2 = localStorage.getItem('nome2') || "Você";
+  const dataRel = localStorage.getItem('dataRel');
+  
+  const dadosFotos = JSON.parse(localStorage.getItem('fotos_premium')) || [];
+  
+  const premiumMsg = localStorage.getItem('premiumMsg') || "Você é a melhor parte da minha vida.";
+  const premiumPromessas = JSON.parse(localStorage.getItem('premiumPromessas')) || [];
+  const premiumStatus = JSON.parse(localStorage.getItem('premiumStatus')) || [];
+
+  document.getElementById('nomes-casal').innerText = `${nome1} & ${nome2}`;
+  document.getElementById('texto-msg').innerText = `"${premiumMsg}"`;
+
+  const listaPromessas = document.getElementById('lista-promessas');
+  premiumPromessas.forEach(promessa => {
+    if(promessa && promessa.trim() !== "") {
+      const li = document.createElement('li');
+      li.innerHTML = `✨ <span>${promessa}</span>`;
+      listaPromessas.appendChild(li);
+    }
+  });
+
+  const statusContainerVip = document.getElementById('status-container-vip');
+  premiumStatus.forEach(status => {
+    if(status.texto && status.texto.trim() !== "") {
+      const div = document.createElement('div');
+      div.className = 'status-item';
+      div.innerHTML = `<span class="emoji-grande-vip">${status.emoji}</span><p>${status.texto}</p>`;
+      statusContainerVip.appendChild(div);
+    }
+  });
+
+  function calcularTempo() {
+    if (!dataRel) return;
+    const inicio = new Date(dataRel + "T00:00:00");
+    const agora = new Date();
+    if (agora < inicio) return;
+
+    let diffTotal = agora - inicio;
+    const segundos = Math.floor((diffTotal / 1000) % 60);
+    const minutos = Math.floor((diffTotal / 1000 / 60) % 60);
+    const horas = Math.floor((diffTotal / (1000 * 60 * 60)) % 24);
+
+    let anos = agora.getFullYear() - inicio.getFullYear();
+    let meses = agora.getMonth() - inicio.getMonth();
+    let dias = agora.getDate() - inicio.getDate();
+
+    if (dias < 0) { meses--; const ultimoDia = new Date(agora.getFullYear(), agora.getMonth(), 0).getDate(); dias += ultimoDia; }
+    if (meses < 0) { anos--; meses += 12; }
+
+    function atualizarUnidade(idBox, idSpan, valor) {
+      const box = document.getElementById(idBox);
+      const span = document.getElementById(idSpan);
+      
+      if (valor === 0 && (idSpan === 'anos' || idSpan === 'meses' || idSpan === 'dias')) {
+        box.style.display = 'none';
+      } else {
+        box.style.display = 'flex';
+        span.innerText = valor;
+      }
+    }
+
+    atualizarUnidade('box-anos', 'anos', anos);
+    atualizarUnidade('box-meses', 'meses', meses);
+    atualizarUnidade('box-dias', 'dias', dias);
+    atualizarUnidade('box-horas', 'horas', horas);
+    atualizarUnidade('box-minutos', 'minutos', minutos);
+    atualizarUnidade('box-segundos', 'segundos', segundos);
+  }
+  setInterval(calcularTempo, 1000);
+  calcularTempo();
+
+  const slideshow = document.getElementById('slideshow');
+  if(dadosFotos.length > 0) {
+    dadosFotos.forEach((fotoObj, index) => {
+      const img = document.createElement('img');
+      img.src = fotoObj.src; 
+      img.className = index === 0 ? 'slide ativo' : 'slide';
+      slideshow.appendChild(img);
+    });
+
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    if(slides.length > 1) {
+      setInterval(() => {
+        slides[slideIndex].classList.remove('ativo');
+        slideIndex = (slideIndex + 1) % slides.length;
+        slides[slideIndex].classList.add('ativo');
+      }, 4000);
+    }
+  }
+
+  const galeriaPolaroid = document.getElementById('galeria-polaroid');
+  function montarGaleria() {
+    if (dadosFotos.length > 0) {
+      dadosFotos.forEach(fotoObj => {
+        const polaroid = document.createElement('div');
+        const rotacao = (Math.random() * 6 - 3).toFixed(1); 
+        polaroid.className = 'polaroid-card';
+        polaroid.style.transform = `rotate(${rotacao}deg) translateY(-5px)`; 
+        polaroid.innerHTML = `<img src="${fotoObj.src}" alt="Momento"><p class="polaroid-legenda">${fotoObj.data}</p>`;
+        galeriaPolaroid.appendChild(polaroid);
+      });
+    } else {
+        galeriaPolaroid.innerHTML = "<p>Nenhuma foto carregada.</p>"
+    }
+  }
+  montarGaleria();
+
+  const elements = document.querySelectorAll('.reveal');
+  let lastScroll = 0;
+  function animarScroll() {
+    const alturaTela = window.innerHeight;
+    const scrollAtual = window.scrollY;
+    elements.forEach(el => {
+      const topo = el.getBoundingClientRect().top;
+      if (topo < alturaTela - 50 && topo > -el.offsetHeight) {
+        if (scrollAtual > lastScroll) { el.style.transform = 'translateY(30px)'; } 
+        else { el.style.transform = 'translateY(-30px)'; }
+        void el.offsetWidth; el.classList.add('ativo');
+      } else { el.classList.remove('ativo'); }
+    });
+    lastScroll = scrollAtual;
+  }
+  window.addEventListener('scroll', animarScroll);
+  window.addEventListener('load', animarScroll);
+
+  async function gerarECompartilharPrint(botao) {
+    const textoOriginal = botao.innerText;
+    botao.innerText = "⏳ Gerando arte VIP nítida...";
+    botao.style.opacity = "0.7";
+    botao.style.pointerEvents = "none";
+
+    document.getElementById('print-nomes-casal').innerText = `${nome1} & ${nome2}`;
+    document.getElementById('print-nomes-casal').style.fontFamily = "'Great Vibes', cursive !important";
+    document.getElementById('print-nomes-casal').style.fontSize = "140px !important";
+
+    const divContador = document.getElementById('print-area-contador');
+    divContador.innerHTML = "";
+    document.querySelectorAll('.tempo-box').forEach(box => {
+        if(box.style.display !== 'none' && !box.closest('#molde-print')) {
+           const clone = box.cloneNode(true);
+           clone.querySelector('span').style.fontSize = '50px';
+           clone.querySelector('p').style.fontSize = '18px';
+           clone.style.minWidth = '115px';
+           divContador.appendChild(clone);
+        }
+    });
+
+    // EMOJIS (Aumentados no JavaScript também)
+    const divEmojis = document.getElementById('print-area-emojis');
+    divEmojis.innerHTML = "";
+    document.querySelectorAll('#status-container-vip .status-item').forEach(item => {
+        const clone = item.cloneNode(true);
+        clone.style.padding = '20px 45px';
+        clone.querySelector('.emoji-grande-vip').style.fontSize = '70px';
+        clone.querySelector('p').style.fontSize = '24px';
+        divEmojis.appendChild(clone);
+    });
+    
+    const areaPolaroidsPrint = document.getElementById('print-area-polaroids');
+    areaPolaroidsPrint.innerHTML = ""; 
+    
+    const fotosParaOPrint = dadosFotos.slice(0, 6); 
+
+    if (fotosParaOPrint.length > 0) {
+        fotosParaOPrint.forEach(fotoObj => {
+            const polaroid = document.createElement('div');
+            // 👉 CASCATA DE 25% A MAIS: Paddings maiores e adaptação
+            polaroid.style.cssText = `background: white; padding: 15px 15px 35px 15px; border-radius: 8px; box-shadow: 18px 30px 45px rgba(0,0,0,0.25); display: flex; flex-direction: column; align-items: center;`;
+            
+            const rotacaoPrint = (Math.random() * 8 - 4).toFixed(1);
+            polaroid.style.transform = `rotate(${rotacaoPrint}deg)`;
+
+            // 👉 250x250 fixos (era 200x200), mantendo o object-fit: cover e a fonte gigante
+            polaroid.innerHTML = `
+                <img src="${fotoObj.src}" style="width: 200px; height: 200px; object-fit: cover; border-radius: 4px;" alt="Momento">
+                <p style="font-family: 'Caveat', cursive; font-size: 32px; color: #333; text-align: center; margin-top: 15px; margin-bottom: 0; line-height: 1.1; word-wrap: break-word; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; width: 200px;">${fotoObj.data}</p>
+            `;
+            areaPolaroidsPrint.appendChild(polaroid);
+        });
+    }
+
+    const moldePrint = document.getElementById('molde-print');
+
+    try {
+      const canvas = await html2canvas(moldePrint, { 
+        width: 1080,
+        height: 1920,
+        scale: 2, 
+        useCORS: true
+      });
+      
+      canvas.toBlob(async (blob) => {
+        const file = new File([blob], 'lovesince-lembranca.png', { type: 'image/png' });
+        
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'Nossa História VIP', files: [file] });
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'lovesince-lembranca.png'; a.click();
+          alert("Sua Lembrança VIP 100% preenchida foi salva!");
+        }
+        
+        botao.innerText = textoOriginal; 
+        botao.style.opacity = "1";
+        botao.style.pointerEvents = "auto";
+      }, 'image/png');
+      
+    } catch (error) {
+      console.error(error); 
+      alert("Erro ao gerar imagem.");
+      botao.innerText = textoOriginal; 
+      botao.style.opacity = "1";
+      botao.style.pointerEvents = "auto";
+    }
+  }
+</script>
+</body>
+</html>
